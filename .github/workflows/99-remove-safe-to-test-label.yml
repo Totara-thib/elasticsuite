@@ -1,6 +1,7 @@
 name: Remove safe to test label
 
 on:
+  workflow_dispatch:
   pull_request_target:
     types: [synchronize]
 
@@ -9,15 +10,9 @@ permissions:
 
 jobs:
   remove-label:
-    if: contains(github.event.pull_request.labels.*.name, 'safe to test')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v6.4.1
         with:
           script: |
-            await github.rest.issues.removeLabel({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.payload.pull_request.number,
-              name: 'safe to test',
-            })
+            console.log('probe: job setup only')

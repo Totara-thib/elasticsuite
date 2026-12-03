@@ -1,6 +1,7 @@
 name: No Response
 
 on:
+  workflow_dispatch:
   issue_comment:
     types: [created]
   schedule:
